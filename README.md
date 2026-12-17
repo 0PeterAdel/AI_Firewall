@@ -2,6 +2,16 @@
 
 A Machine Learning project for detecting prompt injection. Enter a prompt in the web interface and see its predicted label, injection probability, confidence and decision.
 
+## One-command startup (Bash)
+
+After cloning the repository, run:
+
+```bash
+./run.sh
+```
+
+This installs locked dependencies, trains the models, registers and exports the champion, then starts the web API (8000) and Jupyter Lab (8888) concurrently. Both listen on the local network by default; use `HOST=127.0.0.1 ./run.sh` for local-only access. Jupyter retains its normal token/password protection. Press Ctrl+C to stop both services. Stop any existing services on these ports before starting the script. Each run retrains the models; use the manual commands below if you only need to start the applications.
+
 ## Quick start
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
