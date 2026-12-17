@@ -1,0 +1,14 @@
+# AI Firewall — proposed dependencies
+# Python 3.13; resolve and lock exact versions with uv during implementation.
+numpy
+pandas
+matplotlib
+scikit-learn
+datasets
+structlog
+pydantic
+mlflow>=3.5,<4
+skops
+fastapi[standard]
+httpx
+jupyterlab

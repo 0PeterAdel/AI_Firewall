@@ -1,0 +1,20 @@
+# Python and Jupyter
+/.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Local MLflow tracking
+/mlflow.db
+/mlflow.db-journal
+/mlflow.db-shm
+/mlflow.db-wal
+/mlruns/
+/mlartifacts/
+
+# Exported classifier and threshold
+/model/
+/*.pkl
+
+/data/
+/reports/
+.pytest_cache/
