@@ -1,0 +1,73 @@
+# AI Firewall
+
+A Machine Learning project for detecting prompt injection. Enter a prompt in the web interface and see its predicted label, injection probability, confidence and decision.
+
+## Quick start
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
+
+```bash
+git clone https://github.com/0PeterAdel/AI_Firewall.git
+cd AI_Firewall
+uv sync --python 3.13
+uv run train
+uv run register
+uv run export
+uv run fastapi run src/ai_firewall/api.py --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/ for the demo, or /docs for Swagger. Try the built-in test scenarios.
+
+## Notebook
+
+```bash
+uv run jupyter lab
+```
+
+Open AI_Firewall.ipynb. The notebook covers all five course sections and includes executed results. Use the notebook or CLI training workflow to avoid duplicate runs.
+
+## LAN demo
+
+Use a trusted local network only. Start FastAPI with --host 0.0.0.0 and Jupyter with:
+
+```bash
+uv run jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+```
+
+Keep Jupyter authentication enabled. Do not expose either development service to the public internet.
+
+## Results
+
+| Split | Rows |
+|---|---:|
+| Training | 12,104 |
+| Validation | 3,027 |
+| External test | 662 |
+
+Nine configurations across Logistic Regression, Decision Tree and Random Forest were compared. The champion was Logistic Regression (C=1): validation accuracy 96.07%, F1 95.56%; external accuracy 75.08%. External abstention rate: 13.44%.
+
+Labels: 0 = benign, 1 = injection. The classifier predicts at probability 0.5; below 60% confidence it abstains (REJECT), otherwise ALLOW or BLOCK. Confidence is not a calibrated security guarantee. The long multiline demo intentionally illustrates a false positive.
+
+## Docker
+
+After training, registering and exporting:
+
+```bash
+docker build -t ai-firewall .
+docker run --rm -p 127.0.0.1:8000:8000 ai-firewall
+```
+
+## Project structure
+
+- AI_Firewall.ipynb: course notebook with results
+- src/ai_firewall/: data, training, registry, export, inference, API and HTML UI
+- tests/: unit tests (uv run pytest -q)
+- scripts/: Docker integration test
+- pyproject.toml and uv.lock: reproducible dependencies
+
+## Data sources
+
+- [S-Labs prompt injection dataset](https://huggingface.co/datasets/S-Labs/prompt-injection-dataset): train and validation.
+- [Deepset prompt injections](https://huggingface.co/datasets/deepset/prompt-injections): independent external evaluation.
+
+The training command downloads data and generates local artifacts; raw data, environments, model binaries and MLflow databases are not committed. This is an educational classifier, not a complete AI security system.
