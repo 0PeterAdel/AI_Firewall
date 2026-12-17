@@ -12,6 +12,20 @@ After cloning the repository, run:
 
 This installs locked dependencies, trains the models, registers and exports the champion, then starts the web API (8000) and Jupyter Lab (8888) concurrently. Both listen on the local network by default; use `HOST=127.0.0.1 ./run.sh` for local-only access. Jupyter retains its normal token/password protection. Press Ctrl+C to stop both services. Stop any existing services on these ports before starting the script. Each run retrains the models; use the manual commands below if you only need to start the applications.
 
+## Cloudflare Quick Tunnel (optional)
+
+Install [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) and curl, then run:
+
+```bash
+./run.sh --tunnel
+```
+
+Both applications bind to loopback in this mode. Once the API health check succeeds, the script starts a temporary HTTPS Quick Tunnel for port 8000. Copy the `trycloudflare.com` URL printed by cloudflared. No Cloudflare account or domain is required for this demo. Anyone with the URL can reach the API and web interface, so do not submit sensitive data. The URL changes on restart, and Ctrl+C closes the tunnel and stops both applications.
+
+Jupyter on port 8888 is **not** exposed through the Quick Tunnel. Keep its authentication enabled; for remote notebook access, use a separately configured authenticated tunnel with Cloudflare Access. Do not expose an unauthenticated notebook.
+
+See [Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) for limitations.
+
 ## Quick start
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
@@ -44,7 +58,7 @@ Use a trusted local network only. Start FastAPI with --host 0.0.0.0 and Jupyter 
 uv run jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
 ```
 
-Keep Jupyter authentication enabled. Do not expose either development service to the public internet.
+Keep Jupyter authentication enabled. Do not expose Jupyter to the public internet without authentication. Use the optional Quick Tunnel only for temporary AI Firewall demos.
 
 ## Results
 
